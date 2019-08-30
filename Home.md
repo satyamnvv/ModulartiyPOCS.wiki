@@ -1,6 +1,7 @@
 Welcome to the ModulartiyPOCS wiki!
 
 **Thoughts**
+
 My thoughts on the below topics and How would we go about achieving them. 
 
 a. "why" part [why is it even required] 
@@ -31,3 +32,5 @@ Create POC for the below:
 6. Rolling Updates
 7. Service discovery in Kubernetes. [Compare it with Netflix OSS]
 8. What is Ingress and Egress
+9.Create a modular java 11/12 application, dockerise and orchestrate the application in Kubernetes.
+
