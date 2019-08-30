@@ -2,6 +2,7 @@ Welcome to the ModulartiyPOCS wiki!
 
 **Thoughts**
 My thoughts on the below topics and How would we go about achieving them. 
+
 a. "why" part [why is it even required] 
 b. strategies/steps/diagrams that would explain the solution.
 c. tools that would be required to achieve the solution.
@@ -17,6 +18,7 @@ c. tools that would be required to achieve the solution.
      Risk Analysis, Approach etc
 
 Create POC for the below:
+
 **Docker:**
 1. Create a docker base image for with java 11/12 where you are required only to use certain modules.
 
