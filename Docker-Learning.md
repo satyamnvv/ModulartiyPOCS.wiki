@@ -1,8 +1,5 @@
-Docker
-------
-Docker basic commands
----------------------
-docker is already installed
+## ### Docker basic commands
+Assume docker is already installed
 
 $docker images
 to see all the images in docker 
@@ -29,20 +26,19 @@ $docker rmi $(docker images -q)
 
 $docker inspect imageid
 
-How to run docker images?
-ans: command 
+### How to run docker images?
 $docker run -d -p 9090:80 httpd:latest
 
 $docker run -d -p 9090:80 --name=myweb httpd:latest
 
 if you did not provide a dummy name then docker will provide some name to the container.
 
-How to check the running containers on this host?
+### How to check the running containers on this host?
 ans: the below command is used to list all running containers on this host.
 $docker ps
 
 
-How to access the containers by using web-browsers?
+### How to access the containers by using web-browsers?
 ans: 
 http://localhost:port-from-host
 
@@ -54,7 +50,7 @@ $docker start containerid/containername
 
 $docker restart containerid/containername
 
-to remove the container
+### How to remove the container?
 $docker rm containerid/containername space list.
 
 we can not remove a container it is in running state.
@@ -63,17 +59,16 @@ force remove
 
 $docker rm -f containerid/name
 
-to remove all container in one single command.
+### How to remove all container in one single command?
 
 docker ps -aq   q will return only container ids.
 
 $docker rm $(docker ps -aq)
 
-How to get into the container for:
+### How will you get container prompt?
 
 #docker exec -it  containerid/name /bin/bash
 
-you will get container prompt
 to come out of the container we use exit.
 
 $docker logs containername/id
@@ -84,7 +79,7 @@ ip
 workdir
 etc
 
-How to build images by using docker file?
+### How to build images by using docker file?
 ams
 let us create a work space.
 mkdir dockerdemo
@@ -95,20 +90,8 @@ git clone https://github.com/javahometech/node-app
 docker run -d -p 90:8080 --name=nodeapp nodeapp:1.0
 
 docker ps
-
-
-
-
-
-
-
-
-
-
-
-
-Docker file.
-------------
+### example of docker file:
+Docker file
 FROM ubuntu:16.04
 LABEL maintainer='Java Home Cloud' \
       employee_name = 'Hari Kammana' \
@@ -144,21 +127,20 @@ Sucessfully tagged kamana/app:1.0.0
 run the docker image now
 $docker run -d -p 8080:80 <image-id>
 
-Docker 
-------
-Entry Point vs CMD
 
+### Entry Point vs CMD
 CMD is executed at runtime
-
+### ### example:
 FROM ubuntu:16.04
 CMD echo 'Welcome to docker'
 
 docker build -t app .
-run the container from mage
+
+### how to run the container from mage
 docker run -it <imageid>
 docker run -it <imageid> echo 'Welcome to AWS'
 
-Can we use multiple command instructions in the docker file?
+### Can we use multiple command instructions in the docker file?
 ans: yes let us see.
 
 vi Dockerfile
@@ -171,7 +153,7 @@ docker build -t app .
 run the image
 docker run -it <image-id>
 
-entry point instruction is runtime instruction.
+### entry point instruction is runtime instruction.
 
 vi dockerfile
 FROM ubuntu:16.04
@@ -192,32 +174,22 @@ docker -run it <imageid>
 docker run -it <imageid> 'Hi Hari'
 instead of Hi docker is replaced by Hi Hari.
 
-
-
-
-
-
-
-
-
-
-Docker
-------
+## More about Docker
 1. Applications era
 2. Virtualization revolution
 3. Problems with hiper visor architecture
 4. Containers
 5. Dockers
 6. Installing docker
-=====================
-Docker 4 by raghav
-------------------
+
+### Install docker on linux and verification few basic examples revisit
+
 on web goto docker mauals
 docker for linux
 
 Install docker
 $sudo yum -y update
-$sudo youm install -y docker
+$sudo yum install -y docker
 $docker
 $docker --version
 $docker info
@@ -246,41 +218,35 @@ $sudo yum remove docker
 $docker
 https://get.docker.com
 
-How to install docker on windows?
-ans:
+### How to install docker on windows?
+ans:https://www.youtube.com/watch?v=HqBMEmoAd1M&list=PLhW3qG5bs-L99pQsZ74f-LC-tOEsBp2rK&index=8
 
-
----------------------------------
-https://www.youtube.com/watch?v=HqBMEmoAd1M&list=PLhW3qG5bs-L99pQsZ74f-LC-tOEsBp2rK&index=8
-Basic commands
---------------
+### summary:
+### Basic commands
 docker version
 docker -v
 docker info
 docker --help
 docker login
 
-Image commands
---------------
+### Image commands
 docker images
 docker pull
 docker rmi
 
-Containers commands
--------------------
+### Containers commands
 docker ps
 docker run
 docker start
 docker stop
 
-System commands
----------------
+### System commands
 docker stats
 docker system df
 docker system prune
 
 
-Basic:
+Basic commands:
 docker version
 docker -v
 docker --version
@@ -299,8 +265,8 @@ docker login
 
 reduce the length of cmd prompt in mac
 terminal $export PS1="\u$ "
-Images commands
----------------
+
+Images commands:
 $docker images
 to see all the images
 
@@ -367,8 +333,7 @@ $docker system prune
  Y
  $docker images
 
- ----------------------------------
- What are Docker Images | How to create Docker Images
+###  What are Docker Images | How to create Docker Images
  https://www.youtube.com/watch?v=QBOcKdh-fwQ&list=PLhW3qG5bs-L99pQsZ74f-LC-tOEsBp2rK&index=9
 
  1.What are images
@@ -376,23 +341,19 @@ $docker system prune
  3.How to run a container using an image
  4. Basic commands
 
- What are images:
+###  What are images:
  ans: Docker images are templates used to create docker containers
  Container is a running instance of image
 
- Where are images stored?
+###  Where are images stored?
  Registries (eg docker hub)
-
-Images can be stored at local or remote locations
+ Images can be stored at local or remote locations
 
  $docker pull <image name:tag>
  tag is used to pull a speicif version of image
 
  $docker pull ubuntu:18.04
-
-
  $docker images --help
-
 $docker pull image
 $docker images 
 $docker images -q
@@ -405,40 +366,30 @@ $docker run imagename/imageid
 $docker rmi imagename/imageid
 $docker ps -a
 $docker rimi -f image
-
 $docker inspect
-
 run the docker with aname
 $docker run --name MyUbuntu1 -it ubuntu bash
 
-we can inspect the image
+### we can inspect the image
 $docker inspect ubuntu
-
 $docker images
 $docker rmi ubuntu:18.04
 $docker stop MyUbuntu1
 $docker rmi ubuntu:18.04
 now i can remove the image
 but still it is not.
-now remove the container
-and 
-now remove the image
+
+### How to remove the container and  How to remove the image
+
 $docker container rm <containerid>
 $docker rmi ubunutu:18.04
-Docker can build images automatically by reading the instructions from a docker file
-
+note: Docker can build images automatically by reading the instructions from a docker file
 Containers are running instances of Docker images.
-
 A single image can be used to create multiple containers.
-
-
-
 For reference see below link:
 https://linuxize.com/post/how-to-remove-docker-images-containers-volumes-and-networks/
 
-What are Docker Containers | How to create Docker Containers
------------------------------------
-
+### What are Docker Containers | How to create Docker Containers
 $docker run hello-world
 it will try to find the hello-world image locally.
 If not found then it will try to get it from docker repo and creates a container.
@@ -475,21 +426,17 @@ $docker ps
 $docker historyImageName/ID
 
 
-
-
 Use docker ps to get the name of the existing container.
 Use the command docker exec -it <container name> /bin/bash to get a bash shell in the container.
 Generically, use docker exec -it <container name> <command> to execute whatever command you specify in the containe
-
  $docker exec -it <container name> /bin/bash
 
- What are containers?
+###  What are containers?
  ans:
  Containers are running instances of docker images.
-
  A container image is a lightweight, stand-alone, executable package of a piece of software that includes everything needed to run it: code, runtime, system tools, system libraries, settings
 
- Features of containers:
+### What are the  Features of containers:
  1.Lightweight
  2.Less resources are used
  3.Booting of containers is very fast
@@ -501,9 +448,8 @@ Generically, use docker exec -it <container name> <command> to execute whatever 
  $docker container create 
  to create container in stopped state.
 
-
 https://www.youtube.com/watch?v=iN3he0eVUyw&list=PLhW3qG5bs-L99pQsZ74f-LC-tOEsBp2rK&index=11
- Jenkins on Docker
+### How to run Jenkins on Docker
  Step by step for beginers
  1. How to start Jenkisn on docker container
  2. Start and Stop Jenkins Container
@@ -515,8 +461,8 @@ https://www.youtube.com/watch?v=iN3he0eVUyw&list=PLhW3qG5bs-L99pQsZ74f-LC-tOEsBp
  $docker run --name MyJenkins -p 8080:8080 -p 50000:50000 -v /home/venkatas/Desktop/Jenkins_Home:/var/jenkins_home jenkins
 
 
-What is dockerfile | How to create and build docker file
----------------------------
+### What is dockerfile | How to create and build docker file
+
 1.What is Docker file
 2.How to create Dockerfile
 3.How to build image from Dockerfile
@@ -552,7 +498,7 @@ CMD ["echo", "Hello World...! from my first docker image"]
 
 cat Dockerfile
 
-How to build the image?
+### How to build the image?
 ans: $docker build location of the file
 or if file is in currrent directory  
 $docker build .
@@ -563,8 +509,7 @@ $docker images
 
 $docker run imageid
 
-What is Docker Compose | How to create docker compose file | How to use Compose
---------------
+### What is Docker Compose | How to create docker compose file | How to use Compose
 
 1. What | Why - Docker Compose
 
@@ -578,7 +523,7 @@ What is Docker Compose | How to create docker compose file | How to use Compose
 
 TIPS
 
-What is docker compose
+### What is docker compose
 1) tool for defining & running multi-container docker applications
 2) use yaml files to configure application services (docker-compse.yml)
 3)can start all services with a single command: docker compose up
@@ -615,9 +560,6 @@ Step1: Install Docker compose
  step3: check the validity of file by command
  $docker-compose config
 
-
-
-
 Step4: Run docker-compose.yml file by a command
 $docker-compose up -d 
 $docker ps
@@ -635,8 +577,8 @@ $docker-compse down
 
 How to scale?
 --scale flag is used
-
 see the help for scale
+
 $docker-compse --help
 
 $docker up -d --scale database=4
@@ -647,9 +589,8 @@ you will see single web
 $docker-compose down
 $docker ps
 
-Docker volumes
----------------
-What is Docker Volume | How to create Volumes | What is Bind Mount | Docker Storage
+### Docker volumes
+### What is Docker Volume | How to create Volumes | What is Bind Mount | Docker Storage
 
 1.What are volumes
 2.How to create / list / delete valumes
@@ -666,8 +607,7 @@ $docker volume inspect
 $docker volume rm
 $docker volume prune
 
-Use of volumes
-==============
+### Use of volumes
 Decoupling container from storage
 Share volume (storage/data) among different containers
 Attach volume to container
@@ -684,7 +624,7 @@ $Docker volume ls
 $docker volume inspect myvol1
 $docker volume prune
 $docker volume ls
-How can we use the volume
+### How can we use the volume
 $docker pull jenkins
 start the container
 $docker run --name myjenkins1 -v myvol1:/var/jenkins_home -p 8989:8989 -p 50000:50000 jenkins
@@ -698,19 +638,15 @@ give the same password
 
 as volume is shared between two jenkins
 
-Bind Mount: a file or directory on the host machine is mounted into a container
-
+### Bind Mount: a file or directory on the host machine is mounted into a container
 we can use the physical location instead of the volume.
-
-
 Create a 'jenkins' user on the host, note it's uid
 docker run -u <jenkins-uid> ...
 The below is not working we need to find alternative
 
 $docker run --name myjenkins3 -v /home/venkatas/Desktop/Jenkins_Home/:/var/jenkins_home -p 8998:8989 -p 50008:50000 jenkins
 
-
-summary
+### summary
 By default all files created inside a container are stored on a writable container layer
 
 The data does n't persist when that container is no longer running
@@ -719,8 +655,7 @@ A container's wrtable layer is rightly copuled to the host machine where the con
 
 Docker has tow options for containers to store files in the host machine so that the files are persisted even after the container stops.
 
-Volumes and BIND mounts
------------------------
+### Volumes and BIND mounts
 Volues are stored in a part of the host file system wich is managed by docker
 Non-Docker processes should not modify this part of the filesystem
 
@@ -755,8 +690,7 @@ Docker was released as open source in March 2013
 
 Docker library is written in the Go Programming language.
 
-Docker Swarm| Step by Step | What is Docker Swarm | How to create Docker Swarm
--------------------------------
+### Docker Swarm| Step by Step | What is Docker Swarm | How to create Docker Swarm
 1.What is Docker swarm
 2.Why to use it
 3.How to create a manage Docker swarm
@@ -765,7 +699,7 @@ Docker Swarm| Step by Step | What is Docker Swarm | How to create Docker Swarm
 6.Features / Helpful Tips
 
 A swarm is a group of machines that are running docker and joined into a cluster.
-
+from source:
 https://www.youtube.com/watch?v=bU2NNFJ-UXA&list=PLhW3qG5bs-L99pQsZ74f-LC-tOEsBp2rK&index=15
 
 Docker swarm is a tool for container orchestration.
@@ -781,8 +715,8 @@ You need to do
  Orchestation- Managing and controlling multiple docker containers as a singl service 
  Tools availabe - Docker swarm, Kubernetes, Apache Mesos
 
- Tech primers
- -------------
+### From source: Tech primers
+
  create a spring boot application
  in application.properties
  server.port=8089
@@ -806,8 +740,7 @@ You need to do
 
  $docker run -p 8085:8090 docker-spring-boot
 
- How to Run/Deploy Spring Boot & MySQL in Docker
- -----------------------------
+ ### How to Run/Deploy Spring Boot & MySQL in Docker
  $docker images
  mysql
  openjdk
