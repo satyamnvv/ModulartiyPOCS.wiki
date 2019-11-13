@@ -53,11 +53,10 @@ What's not to like? Well, along the way you've gone from a single (albeit slight
 
 It turns out there is as much complexity in the connections between microservices as there is in the combined business logic of all individual microservices. And to get here, you can't just take your monolith and chop it up. Whereas 'spaghetti code' in monolithic codebases is problematic, putting a network boundary in between escalates these entanglement issues to downright painful.
 
-Java 9 Modularity
-----------------
+### Java 9 Modularity
 
-What and Why
-------------
+### What and Why
+
 1) Maintainability is one of the most significant concerns in software design and evolution.
 We want a code base that is loosely coupled, highly cohesive, extremely readable, and can be understandable at a glance.
 We design our classes and organize them in packages.
