@@ -83,14 +83,20 @@ We want to hide our internal APIs, and that’s why we need another level of enc
 
 So finally Modules are going to fix these issues.
 
-What is a module? 
+**What is a module in java9? **
 ans:
+
 A module has a name, it groups related code, and is self-contained.
+
 A module describes explicitly what it needs from other modules and which part of it is visible to other modules.
+
 In this manner, dependencies between modules are crystal clear.
+
 We have Strong Encapsulation, which means we can hide our internal APIs, and finally, we now follow the “Fail First” principle. Therefore, when there is a missing module or a conflict, you will get an error.
 
-Modularizing the JDK allows JDK developers to manage the huge complexity of it. When you write a tiny and straightforward application that doesn’t use RMI, CORBA, Java EE, and other stuff, why do you need a full, huge, and heavy JRE? Isn’t it wiser to have your runtime image only contain the modules you need? Now with a modularized platform, it’s possible.
+Modularizing the JDK allows JDK developers to manage the huge complexity of it.
+
+When you write a tiny and straightforward application that doesn’t use RMI, CORBA, Java EE, and other stuff, why do you need a full, huge, and heavy JRE? Isn’t it wiser to have your runtime image only contain the modules you need? Now with a modularized platform, it’s possible.
 
 diagram
 
