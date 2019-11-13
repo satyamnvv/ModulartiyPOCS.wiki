@@ -104,13 +104,13 @@ Modularizing the JDK allows JDK developers to manage the huge complexity of it.
 
 When you write a tiny and straightforward application that doesn’t use RMI, CORBA, Java EE, and other stuff, why do you need a full, huge, and heavy JRE? Isn’t it wiser to have your runtime image only contain the modules you need? Now with a modularized platform, it’s possible.
 
-diagram
+![](https://github.com/satyamnvv/ModulartiyPOCS/blob/master/jdk-modules.jpg)
 
 This is how the JDK now looks.
 On the bottom, we have the “java.base” module that every other module implicitly or explicitly depends on.
 As you can see, this dependency graph is a DAG, which means no circular dependencies allowed.
 
-diagram
+![](https://github.com/satyamnvv/ModulartiyPOCS/blob/master/module-info.png)
 
 In the module-info.java file, you describe the name of your module, what it requires to work, and which packages are visible outside this module.
 
