@@ -58,27 +58,37 @@ It turns out there is as much complexity in the connections between microservice
 ### What and Why
 
 1) Maintainability is one of the most significant concerns in software design and evolution.
+
 We want a code base that is loosely coupled, highly cohesive, extremely readable, and can be understandable at a glance.
+
 We design our classes and organize them in packages.
+
 So far so good, but when we have hundreds of packages, the dependencies between them are not visible at one look.
 Therefore, we need something more than packages to organize our code base to make it more maintainable.
 
 2) Another problem is the Java classpath and how it runs our codes.
+
 All JAR classes and libraries are flattened into the classpath.
+
 When these JAR files have multiple version of a class on the runtime, the Java ClassLoader can load only one version of that class. In this way, there is ambiguity about how your program is going to work, and ambiguity is a bad thing.
+
 This issue is so frequent that you might know it as “JAR Hell.”
 
 3) Another problem with the classpath is that it doesn’t follow the “Fail First” principle.
+
 You may have missing classes that exist in the classpath, but not in the production environment.
+
 Until you get the JavaClassDefError exception at runtime, you can’t be sure what is missing.
 
 4) Finally, the big issue with the classpath is encapsulation.
+
 Every class on the classpath has access to each other, and this is an encapsulation violation.
+
 We want to hide our internal APIs, and that’s why we need another level of encapsulation (“Strong Encapsulation”) and control over the access to our classes in our packages.
 
 So finally Modules are going to fix these issues.
 
-**************************What is a module in java9? **************************
+#### What is a module in java9?
 
 ans:
 
