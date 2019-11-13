@@ -1,20 +1,19 @@
-What is module?
+**What is module?**
 ans: 
-
 Module is an independent separable component or part of a system(software or hardware).
 
-What is modularity?
+**What is modularity?**
 In software engineering, 
 modularity refers to the extent to which a software/Web application may be divided into smaller modules.
 here modules are capable of serving a specified business domain.
 example: search for trains avilability, book the ticket, payment, etc. 
 
-Why modularity?
+**Why modularity?**
 We use modularity to change subcomponents of the system without affecting whole system.
 We use Modularity to enable re-usability and to minimizes duplication.
 we use modularity to make multiple modules first and then link and combine them to form a complete system.
 
-What is modular architecture?
+**What is modular architecture?**
 Modular Architecture is exactly what you think it is — a way to manage the complexity of a problem by breaking them down to smaller manageable modules.
 Modules are separate components those can be connected together.
 
@@ -32,14 +31,14 @@ They help us in understanding, extending and managing the system during design a
 
 
 
-Modularity in software development can be boiled down into three guiding principles:
-------------------------------------------------------------------------------------
-1. Strong encapsulation: hide implementation details inside components, leading to low coupling between different parts. Teams can work in isolation on decoupled parts of the system.
+**Modularity in software development can be boiled down into three guiding principles:**
+
+**1. Strong encapsulation:** hide implementation details inside components, leading to low coupling between different parts. Teams can work in isolation on decoupled parts of the system.
   So A key motivation of the module system is strong encapsulation.
 
-2. Well-defined interfaces: you can't hide everything (or else your system won't do anything meaningful), so well-defined and stable APIs between components are a must. A component can be replaced by any implementation that conforms to the interface specification.
+**2. Well-defined interfaces:** you can't hide everything (or else your system won't do anything meaningful), so well-defined and stable APIs between components are a must. A component can be replaced by any implementation that conforms to the interface specification.
 
-3. Explicit dependencies: having a modular system means distinct components must work together. You'd better have a good way of expressing (and verifying) their relationships.
+**3. Explicit dependencies:** having a modular system means distinct components must work together. You'd better have a good way of expressing (and verifying) their relationships.
 
 The focus of modular architecture is how you design the physical composition of the application.
 
