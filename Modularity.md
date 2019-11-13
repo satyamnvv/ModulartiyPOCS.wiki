@@ -110,7 +110,21 @@ This is how the JDK now looks.
 On the bottom, we have the “java.base” module that every other module implicitly or explicitly depends on.
 As you can see, this dependency graph is a DAG, which means no circular dependencies allowed.
 
-![](https://github.com/satyamnvv/ModulartiyPOCS/blob/master/module-info.png)
+module-info.java
+ module <module-name>{
+  exports <package1>;
+  exports <package2>;
+  exports <package3>;
+  .
+  .
+  .
+  requires <module1>;
+  requires <module2>;
+  requires <module3>;
+  .
+  .
+  .
+ }
 
 In the module-info.java file, you describe the name of your module, what it requires to work, and which packages are visible outside this module.
 
