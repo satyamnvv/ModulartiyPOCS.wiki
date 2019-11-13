@@ -1,5 +1,6 @@
 What is module?
 ans: 
+
 Module is an independent separable component or part of a system(software or hardware).
 
 What is modularity?
@@ -52,7 +53,6 @@ Services can be internally changed or replaced without global impact.
 What's not to like? Well, along the way you've gone from a single (albeit slightly obese) application to a distributed system of microservices. This brings an enormous amount of operational complexity to the table. Suddenly, you need to continuously deploy many different (possibly containerized) services. New concerns arise: service discovery, distributed logging, tracing and so on. You are now even more prone to the fallacies of distributed computing. Versioning of interfaces and configuration management become a major concern. The list goes on and on.
 
 It turns out there is as much complexity in the connections between microservices as there is in the combined business logic of all individual microservices. And to get here, you can't just take your monolith and chop it up. Whereas 'spaghetti code' in monolithic codebases is problematic, putting a network boundary in between escalates these entanglement issues to downright painful.
----------------------------------------------------------------------------------------------------------------------
 
 Java 9 Modularity
 ----------------
